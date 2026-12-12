@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KOCH Burkolás – Hidegburkolás, gérvágás, parkettázás Győr és környékén</title>
+<title>Burkoló Győr – KOCH Burkolás | Hidegburkolás, gérvágás, parkettázás</title>
 <meta name="claude:search" content="Egyoldalas weboldal egy győri burkolóvállalkozásnak: hidegburkolás, gérvágás, parkettázás, medenceburkolás és vízszigetelés. Sötét, csempeminta- és vízcseppanimációs megjelenés, telefonos kapcsolatfelvétel és sütibeállító sáv. Burkoló landing page, tiling contractor one-pager.">
-<meta name="description" content="KOCH Burkolás – kül- és beltéri burkolási munkák Győr és környékén: hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés. Kérjen ajánlatot!">
+<meta name="description" content="Burkoló Győr és környékén: hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés. Kisebb felújítástól teljes kivitelezésig. Hívjon: (30) 075 9972">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="KOCH Burkolás">
+<meta name="geo.region" content="HU-GS">
+<meta name="geo.placename" content="Győr">
+<meta name="format-detection" content="telephone=yes">
+<link rel="alternate" hreflang="hu" href="https://kochburkolas.vercel.app/">
+<link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0e0f11">
 <link rel="canonical" href="https://kochburkolas.vercel.app/">
 <meta property="og:site_name" content="KOCH Burkolás">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kochburkolas.vercel.app/">
-<meta property="og:title" content="KOCH Burkolás – Győr és környéke">
+<meta property="og:title" content="Burkoló Győr – KOCH Burkolás">
 <meta property="og:description" content="Hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés. Hívjon: (30) 075 9972">
 <meta property="og:image" content="https://kochburkolas.vercel.app/images/og-image.jpg">
 <meta property="og:image:secure_url" content="https://kochburkolas.vercel.app/images/og-image.jpg">
@@ -25,7 +32,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KOCH Burkolás logó – hidegburkolás, gérvágás, parkettázás, Győr és környéke">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KOCH Burkolás – Győr és környéke">
+<meta name="twitter:title" content="Burkoló Győr – KOCH Burkolás">
 <meta name="twitter:description" content="Hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés.">
 <meta name="twitter:image" content="https://kochburkolas.vercel.app/images/og-image.jpg">
 <style>
@@ -51,6 +58,18 @@ section{padding-block:clamp(64px,10vw,120px);position:relative}
 .btn.primary:hover{background:#fff}
 :focus-visible{outline:2px solid var(--water);outline-offset:3px}
 
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:#fff;color:#0e0f11;padding:12px 18px;border-radius:10px;font-weight:600;transition:top .2s}
+.skip:focus{top:12px}
+.faq{max-width:820px;margin-top:2.5rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:1.05rem;position:relative;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:1.6rem;font-weight:300;color:var(--water);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{color:var(--mut);padding:0 40px 22px 0}
+.seo-text{max-width:820px;color:var(--mut);margin-top:1.4rem}
+.seo-text strong{color:var(--txt);font-weight:600}
 /* header */
 header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
 header.top.scrolled{background:rgba(14,15,17,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
@@ -214,8 +233,217 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
   .hero h1 .l span{transform:none}
 }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "LocalBusiness",
+    "HomeAndConstructionBusiness"
+   ],
+   "@id": "https://kochburkolas.vercel.app/#business",
+   "name": "KOCH Burkolás",
+   "alternateName": "Koch Burkoló",
+   "url": "https://kochburkolas.vercel.app/",
+   "telephone": "+36300759972",
+   "image": "https://kochburkolas.vercel.app/images/og-image.jpg",
+   "logo": "https://kochburkolas.vercel.app/images/icon-512.png",
+   "description": "Kül- és beltéri burkolási munkák Győr és környékén: hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés, a kisebb felújításoktól a teljes kivitelezésig.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Győr",
+    "addressRegion": "Győr-Moson-Sopron",
+    "addressCountry": "HU"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Győr"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Győr környéke"
+    }
+   ],
+   "knowsAbout": [
+    "Hidegburkolás",
+    "Gérvágás",
+    "Parkettázás",
+    "Medenceburkolás",
+    "Vízszigetelés",
+    "Felújítás"
+   ],
+   "sameAs": [
+    "https://www.facebook.com/profile.php?id=61597030170594"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+36300759972",
+    "contactType": "customer service",
+    "areaServed": "HU",
+    "availableLanguage": "hu"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Burkolási szolgáltatások",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Hidegburkolás",
+       "description": "Csempe, járólap és nagyformátumú lapok burkolása fürdőszobába, konyhába, nappaliba és teraszra Győrben és környékén.",
+       "areaServed": "Győr és környéke",
+       "provider": {
+        "@id": "https://kochburkolas.vercel.app/#business"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Gérvágás",
+       "description": "Pontos 45°-os élkialakítás burkolatokon, tiszta, éles sarkok élvédő profil nélkül.",
+       "areaServed": "Győr és környéke",
+       "provider": {
+        "@id": "https://kochburkolas.vercel.app/#business"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Parkettázás",
+       "description": "Hagyományos és halszálkás parketta fektetése és ragasztása.",
+       "areaServed": "Győr és környéke",
+       "provider": {
+        "@id": "https://kochburkolas.vercel.app/#business"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Medenceburkolás",
+       "description": "Medencék és wellness terek burkolása csúszásmentes, fagyálló anyagokkal.",
+       "areaServed": "Győr és környéke",
+       "provider": {
+        "@id": "https://kochburkolas.vercel.app/#business"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Vízszigetelés",
+       "description": "Fürdőszobák, teraszok és zuhanyzók szakszerű vízszigetelése burkolás előtt.",
+       "areaServed": "Győr és környéke",
+       "provider": {
+        "@id": "https://kochburkolas.vercel.app/#business"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Felújítás",
+       "description": "Kül- és beltéri burkolási munkák a kisebb felújításoktól a teljes kivitelezésig.",
+       "areaServed": "Győr és környéke",
+       "provider": {
+        "@id": "https://kochburkolas.vercel.app/#business"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://kochburkolas.vercel.app/#website",
+   "url": "https://kochburkolas.vercel.app/",
+   "name": "KOCH Burkolás",
+   "inLanguage": "hu",
+   "publisher": {
+    "@id": "https://kochburkolas.vercel.app/#business"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://kochburkolas.vercel.app/#webpage",
+   "url": "https://kochburkolas.vercel.app/",
+   "name": "Burkoló Győr – KOCH Burkolás",
+   "isPartOf": {
+    "@id": "https://kochburkolas.vercel.app/#website"
+   },
+   "about": {
+    "@id": "https://kochburkolas.vercel.app/#business"
+   },
+   "inLanguage": "hu",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://kochburkolas.vercel.app/images/og-image.jpg",
+    "width": 1200,
+    "height": 630
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Milyen területen vállaltok burkolási munkát?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Győr és környékén vállalunk kül- és beltéri burkolási munkákat. Ha nem biztos benne, hogy a címe beleesik, hívjon bátran, és megbeszéljük."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hogyan kérhetek árajánlatot burkolásra?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hívja a (30) 075 9972-es telefonszámot. Röviden mondja el, milyen munkáról van szó, és egyeztetjük a helyszíni felmérést, amely után pontos árajánlatot adunk."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Milyen burkolási munkákat végeztek?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hidegburkolást (csempe, járólap, nagyformátumú lapok), gérvágást, parkettázást, medenceburkolást és vízszigetelést, a kisebb felújításoktól a teljes kivitelezésig."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mi az a gérvágás?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A gérvágás során a lapok élét 45°-os szögben vágjuk el, így a két lap sarokban tökéletesen illeszkedik, és nincs szükség élvédő profilra. A végeredmény tiszta, modern, látványos sarok."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Miért fontos a vízszigetelés burkolás előtt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fürdőszobában, zuhanyzóban és teraszon a burkolat alatti szigetelés védi a szerkezetet a beázástól és a penésztől. Ezért a burkolást megelőző vízszigetelést is vállaljuk."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.hero h1 .l span,.hero p.lead,.hero .cta,.hero .tags{transform:none!important;opacity:1!important}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#szolgaltatasok">Ugrás a tartalomra</a>
 
 <header class="top" id="top">
   <div class="wrap nav">
@@ -225,6 +453,7 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
       <a href="#szolgaltatasok">Szolgáltatások</a>
       <a href="#folyamat">Hogyan dolgozunk</a>
       <a href="#munkak">Munkák</a>
+      <a href="#gyik">GYIK</a>
       <a href="#kapcsolat">Kapcsolat</a>
       <a href="tel:+36300759972" class="btn primary">📞 Hívás</a>
     </nav>
@@ -250,8 +479,8 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
   </svg>
   <canvas id="drops" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow">Győr és környéke</div>
-    <h1><span class="l"><span>Pontos vágás.</span></span><span class="l"><span>Tiszta fugák.</span></span><span class="l"><span>Tartós burkolat.</span></span></h1>
+    <p class="eyebrow">Burkolás Győr és környékén</p>
+    <h1><span class="sr">Burkoló Győr és környékén – KOCH Burkolás: </span><span class="l"><span>Pontos vágás.</span></span><span class="l"><span>Tiszta fugák.</span></span><span class="l"><span>Tartós burkolat.</span></span></h1>
     <p class="lead">Kül- és beltéri burkolási munkákat vállalunk, a kisebb felújításoktól a teljes kivitelezésig.</p>
     <div class="cta">
       <a class="btn primary" href="tel:+36300759972">📞 Hívjon: (30) 075 9972</a>
@@ -264,7 +493,8 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
 <section id="szolgaltatasok">
   <div class="wrap">
     <div class="eyebrow rv">Szolgáltatások</div>
-    <h2 class="rv">Amit vállalunk</h2>
+    <h2 class="rv">Burkolási szolgáltatások Győrben</h2>
+    <p class="seo-text rv">A <strong>KOCH Burkolás</strong> kül- és beltéri <strong>burkolási munkákat</strong> vállal <strong>Győr és környékén</strong>: a kisebb felújításoktól a teljes kivitelezésig. Fürdőszoba, konyha, nappali, terasz vagy medence – <strong>hidegburkolás, gérvágás, parkettázás és vízszigetelés</strong> egy kézből.</p>
     <div class="grid">
       <article class="card rv">
         <svg viewBox="0 0 48 48"><rect x="5" y="5" width="17" height="17"/><rect x="26" y="5" width="17" height="17"/><rect x="5" y="26" width="17" height="17"/><rect x="26" y="26" width="17" height="17"/></svg>
@@ -297,7 +527,7 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
 <section class="alt" id="folyamat">
   <div class="wrap">
     <div class="eyebrow rv">Hogyan dolgozunk</div>
-    <h2 class="rv">Négy lépés a kész burkolatig</h2>
+    <h2 class="rv">Hogyan dolgozunk: négy lépés a kész burkolatig</h2>
     <div class="steps">
       <div class="step rv"><h3>Egyeztetés</h3><p>Üzenet vagy hívás, rövid leírás a munkáról.</p></div>
       <div class="step rv"><h3>Felmérés &amp; ajánlat</h3><p>Helyszíni felmérés, részletes, érthető árajánlat.</p></div>
@@ -310,7 +540,7 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
 <section id="munkak">
   <div class="wrap">
     <div class="eyebrow rv">Munkák</div>
-    <h2 class="rv">Elkészült munkák</h2>
+    <h2 class="rv">Elkészült burkolási munkák</h2>
     <div class="car"><button class="cbtn prev" id="gp" aria-label="Előző kép" disabled>‹</button><button class="cbtn next" id="gn" aria-label="Következő kép">›</button>
     <div class="showcase" id="gal" tabindex="0" aria-label="Munkaképek, csúsztatható galéria">
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1b1e22"/><g stroke="#0e0f11" stroke-width="1.2" fill="#2a2e34"><rect x="2" y="2" width="46" height="46"/><rect x="52" y="2" width="46" height="46"/><rect x="2" y="52" width="46" height="46"/><rect x="52" y="52" width="46" height="46"/></g></svg><span>Nagyformátum</span></div>
@@ -322,10 +552,24 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
   </div>
 </section>
 
+<section id="gyik">
+  <div class="wrap">
+    <div class="eyebrow rv">GYIK</div>
+    <h2 class="rv">Gyakori kérdések a burkolásról</h2>
+    <div class="faq rv">
+      <details><summary>Milyen területen vállaltok burkolási munkát?</summary><p>Győr és környékén vállalunk kül- és beltéri burkolási munkákat. Ha nem biztos benne, hogy a címe beleesik, hívjon bátran, és megbeszéljük.</p></details>
+      <details><summary>Hogyan kérhetek árajánlatot burkolásra?</summary><p>Hívja a (30) 075 9972-es telefonszámot. Röviden mondja el, milyen munkáról van szó, és egyeztetjük a helyszíni felmérést, amely után pontos árajánlatot adunk.</p></details>
+      <details><summary>Milyen burkolási munkákat végeztek?</summary><p>Hidegburkolást (csempe, járólap, nagyformátumú lapok), gérvágást, parkettázást, medenceburkolást és vízszigetelést, a kisebb felújításoktól a teljes kivitelezésig.</p></details>
+      <details><summary>Mi az a gérvágás?</summary><p>A gérvágás során a lapok élét 45°-os szögben vágjuk el, így a két lap sarokban tökéletesen illeszkedik, és nincs szükség élvédő profilra. A végeredmény tiszta, modern, látványos sarok.</p></details>
+      <details><summary>Miért fontos a vízszigetelés burkolás előtt?</summary><p>Fürdőszobában, zuhanyzóban és teraszon a burkolat alatti szigetelés védi a szerkezetet a beázástól és a penésztől. Ezért a burkolást megelőző vízszigetelést is vállaljuk.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="kapcsolat">
   <div class="wrap" style="text-align:center">
     <div class="eyebrow rv">Kapcsolat</div>
-    <h2 class="rv">Kérjen ajánlatot telefonon</h2>
+    <h2 class="rv">Burkoló Győr: kérjen ajánlatot telefonon</h2>
     <p class="rv" style="color:var(--mut);margin:1rem auto 2rem;max-width:520px">Hívjon bátran, megbeszéljük a munkát, és egyeztetjük a helyszíni felmérést. Működési terület: Győr és környéke.</p>
     <a class="btn primary rv" href="tel:+36300759972" style="font-size:1.25rem;padding:1.1em 2.4em">📞 (30) 075 9972</a>
   </div>
@@ -335,7 +579,7 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
 <div id="lb" aria-hidden="true"><img alt=""></div>
 <footer>
   <div class="wrap">
-    <div>© <span id="yr"></span> KOCH Burkolás · Győr és környéke</div>
+    <div>© <span id="yr"></span> KOCH Burkolás · Burkoló Győr és környéke · <a href="tel:+36300759972">(30) 075 9972</a></div>
     <div><button id="ccopen" type="button">Süti beállítások</button></div>
   </div>
 </footer>
@@ -514,7 +758,7 @@ body.ccopen .callbar{opacity:0;pointer-events:none}
       gal.innerHTML='';
       list.forEach(function(p){
         var src=p[0],d=document.createElement('div');d.className='sw rv in';
-        var im=document.createElement('img');im.src=src;im.loading='lazy';im.alt=p[1];d.appendChild(im);
+        var im=document.createElement('img');im.src=src;im.loading='lazy';im.alt=p[1]+' – KOCH Burkolás, Győr';d.appendChild(im);
         var sp=document.createElement('span');sp.textContent=p[1];d.appendChild(sp);
         d.addEventListener('click',function(){var l=$('#lb');$('img',l).src=src;l.classList.add('open')});
         gal.appendChild(d);
