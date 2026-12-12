@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KOCH Burkolás – Hidegburkolás, gérvágás, parkettázás Győr és környékén</title>
+<meta name="claude:search" content="Egyoldalas weboldal egy győri burkolóvállalkozásnak: hidegburkolás, gérvágás, parkettázás, medenceburkolás és vízszigetelés. Sötét, csempeminta- és vízcseppanimációs megjelenés, árajánlatkérő űrlap és sütibeállító sáv. Burkoló landing page, tiling contractor one-pager.">
+<meta name="description" content="KOCH Burkolás – kül- és beltéri burkolási munkák Győr és környékén: hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés. Kérjen ajánlatot!">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:title" content="KOCH Burkolás – Győr és környéke">
+<meta property="og:description" content="Hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés – a kisebb felújításoktól a teljes kivitelezésig.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#0e0f11; --bg2:#15171a; --card:#1a1d21; --line:#2a2e34;
+  --txt:#f2f3f4; --mut:#9aa1a9; --acc:#e8ecef; --water:#7fc8ff;
+  --r:18px; --maxw:1160px;
+  --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+img,svg,canvas{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--mut);font-weight:600}
+h1,h2,h3{line-height:1.12;font-weight:700}
+h2{font-size:clamp(1.7rem,4.4vw,2.8rem);letter-spacing:.02em;margin-top:.6rem}
+section{padding-block:clamp(64px,10vw,120px);position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:.95em 1.7em;border-radius:999px;font-weight:600;font-size:1rem;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s;min-height:48px;font-family:inherit}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn.primary{background:var(--acc);color:#0e0f11;border-color:var(--acc)}
+.btn.primary:hover{background:#fff}
+:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
+header.top.scrolled{background:rgba(14,15,17,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.22em;font-size:1.05rem}
+.logo small{display:block;font-size:.55rem;letter-spacing:.38em;color:var(--mut);font-weight:600;margin-top:2px}
+.logo svg{width:34px;height:34px}
+.menu{display:flex;gap:1.8rem;align-items:center;font-size:.92rem;color:var(--mut)}
+.menu a:hover{color:var(--txt)}
+.menu .btn{padding:.6em 1.2em;min-height:42px;color:#0e0f11}
+.burger{display:none;background:none;border:0;color:var(--txt);width:48px;height:48px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:6px auto;transition:.3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:860px){
+  .burger{display:block}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:rgba(14,15,17,.97);backdrop-filter:blur(14px);padding:12px var(--pad) 28px;transform:translateY(-120%);transition:transform .35s;border-bottom:1px solid var(--line);align-items:stretch;margin-top:env(safe-area-inset-top)}
+  .menu.open{transform:none}
+  .menu a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .menu .btn{margin-top:16px;border:0;text-align:center}
+}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:110px;background:radial-gradient(1200px 700px at 70% 20%,#2a2d33 0%,#0e0f11 62%)}
+.hero .tiles{position:absolute;inset:-10%;opacity:.55;pointer-events:none;will-change:transform}
+#drops{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--bg) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.2rem,7.4vw,5.4rem);letter-spacing:.06em;text-transform:uppercase;margin:1rem 0 1.4rem}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.12s}
+.hero h1 .l:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p.lead{max-width:560px;color:#c3c8ce;font-size:clamp(1rem,2.2vw,1.2rem);opacity:0;animation:fade .9s .55s forwards}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem;opacity:0;animation:fade .9s .75s forwards}
+.hero .tags{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:3rem;color:var(--mut);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;opacity:0;animation:fade .9s .95s forwards}
+.hero .tags i{font-style:normal;color:var(--line)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:22px;left:50%;width:22px;height:36px;border:2px solid #555b63;border-radius:12px;z-index:3;transform:translateX(-50%)}
+.scroll::after{content:"";position:absolute;top:6px;left:50%;width:3px;height:7px;margin-left:-1.5px;background:var(--water);border-radius:2px;animation:drip 1.8s infinite}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* services */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0%),rgba(127,200,255,.14),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-5px);border-color:#3b4047}
+.card:hover::before{opacity:1}
+.card svg{width:46px;height:46px;stroke:var(--acc);fill:none;stroke-width:1.5;margin-bottom:18px}
+.card h3{font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.card p{color:var(--mut);font-size:.96rem}
+
+/* process */
+.alt{background:var(--bg2)}
+.steps{counter-reset:s;display:grid;gap:0;margin-top:3rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line)}
+.step{padding:28px 24px 28px 0;border-bottom:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:2.4rem;font-weight:800;color:transparent;-webkit-text-stroke:1px #4a5058;margin-bottom:.6rem}
+.step h3{font-size:1.05rem;margin-bottom:.3rem;letter-spacing:.05em;text-transform:uppercase}
+.step p{color:var(--mut);font-size:.95rem}
+
+/* showcase */
+.showcase{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-top:3rem}
+.sw{aspect-ratio:1;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;position:relative;transition:transform .4s}
+.sw:hover{transform:scale(1.03)}
+.sw span{position:absolute;left:14px;bottom:12px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
+.sw svg{width:100%;height:100%}
+@media(max-width:760px){.showcase{grid-template-columns:repeat(2,1fr)}}
+.sw img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sw:hover img{transform:scale(1.07)}
+.sw.ph{cursor:default}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:12px}
+
+/* contact */
+.contact{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.info li{list-style:none;display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.info svg{width:22px;height:22px;stroke:var(--water);fill:none;stroke-width:1.7;flex:none;margin-top:3px}
+.info b{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.info a:hover{color:var(--water)}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+label{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+input,select,textarea{width:100%;background:#0f1114;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px;font:inherit;font-size:16px;margin-bottom:16px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--water)}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mut);margin-bottom:18px;letter-spacing:0;text-transform:none}
+.check input{width:20px;min-height:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#7fc8ff}
+.check a{text-decoration:underline}
+.formmsg{margin-top:12px;font-size:.9rem;color:var(--water);min-height:1.4em}
+
+footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + env(safe-area-inset-bottom));color:var(--mut);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center}
+footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* sticky call (mobile) */
+.callbar{display:none}
+@media(max-width:700px){
+  .callbar{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;gap:10px}
+  .callbar .btn{flex:1;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .callbar .btn:not(.primary){background:#1a1d21}
+  footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+
+/* cookie */
+#cc{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:560px;z-index:100;background:rgba(26,29,33,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #3a3f46;border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:translateY(140%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s;visibility:hidden}
+#cc.show{transform:none;opacity:1;visibility:visible}
+#cc h4{font-size:1.05rem;margin-bottom:.4rem}
+#cc p{color:var(--mut);font-size:.9rem}
+#cc p a{text-decoration:underline;color:var(--txt)}
+.ccrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ccrow .btn{flex:1 1 auto;padding:.7em 1.2em;min-height:44px;font-size:.92rem}
+#ccset{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+#ccset.open{display:block}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;font-size:.9rem}
+.tg small{display:block;color:var(--mut);font-size:.78rem}
+.tg input{appearance:none;-webkit-appearance:none;width:46px;min-height:26px;height:26px;border-radius:99px;background:#3a3f46;position:relative;cursor:pointer;margin:0;flex:none;border:0;transition:background .25s}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
+.tg input:checked{background:#3b9be0}
+.tg input:checked::after{transform:translateX(20px)}
+.tg input:disabled{opacity:.55;cursor:not-allowed}
+@media(min-width:700px){#cc{left:24px;right:auto;bottom:24px}}
+@media(max-width:700px){#cc{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .hero h1 .l span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="KOCH Burkolás – főoldal">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2f3f4"/><path d="M11 9h6v22h-6zM19 21l10-12h7L25 22l11 9h-8L19 24z" fill="#0e0f11"/></svg>
+      <span>KOCH<small>BURKOLÁS</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#folyamat">Hogyan dolgozunk</a>
+      <a href="#munkak">Munkák</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+      <a href="#kapcsolat" class="btn primary">Ajánlatkérés</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <svg class="tiles" id="tiles" aria-hidden="true" width="100%" height="100%">
+    <defs>
+      <pattern id="hb" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect x="1" y="1" width="28" height="12" rx="1.5" fill="none" stroke="#3a3f46" stroke-width="1"/>
+        <rect x="31" y="1" width="12" height="28" rx="1.5" fill="none" stroke="#3a3f46" stroke-width="1"/>
+        <rect x="1" y="15" width="12" height="28" rx="1.5" fill="none" stroke="#3a3f46" stroke-width="1"/>
+        <rect x="15" y="31" width="28" height="12" rx="1.5" fill="none" stroke="#3a3f46" stroke-width="1"/>
+        <rect x="45" y="31" width="12" height="28" rx="1.5" fill="none" stroke="#3a3f46" stroke-width="1"/>
+        <rect x="15" y="15" width="12" height="12" rx="1.5" fill="none" stroke="#2c3036" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="fadeg" cx="70%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <mask id="fm"><rect width="100%" height="100%" fill="url(#fadeg)"/></mask>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hb)" mask="url(#fm)"/>
+  </svg>
+  <canvas id="drops" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Győr és környéke</div>
+    <h1><span class="l"><span>Pontos vágás.</span></span><span class="l"><span>Tiszta fugák.</span></span><span class="l"><span>Tartós burkolat.</span></span></h1>
+    <p class="lead">Kül- és beltéri burkolási munkákat vállalunk, a kisebb felújításoktól a teljes kivitelezésig.</p>
+    <div class="cta">
+      <a class="btn primary" href="#kapcsolat">Ajánlatot kérek</a>
+      <a class="btn" href="tel:+36300759972">📞 (30) 075 9972</a>
+    </div>
+    <div class="tags"><span>Hidegburkolás</span><i>|</i><span>Gérvágás</span><i>|</i><span>Parkettázás</span><i>|</i><span>Medenceburkolás</span><i>|</i><span>Vízszigetelés</span></div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section id="szolgaltatasok">
+  <div class="wrap">
+    <div class="eyebrow rv">Szolgáltatások</div>
+    <h2 class="rv">Amit vállalunk</h2>
+    <div class="grid">
+      <article class="card rv">
+        <svg viewBox="0 0 48 48"><rect x="5" y="5" width="17" height="17"/><rect x="26" y="5" width="17" height="17"/><rect x="5" y="26" width="17" height="17"/><rect x="26" y="26" width="17" height="17"/></svg>
+        <h3>Hidegburkolás</h3><p>Csempe, járólap, nagyformátumú lapok fürdőszobába, konyhába, nappaliba, teraszra.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 48 48"><path d="M6 42L42 6M6 42h14M6 42V28M30 18l6 6"/></svg>
+        <h3>Gérvágás</h3><p>Pontos 45°-os élek – tiszta, éles sarkok profil nélkül, látványos végeredménnyel.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 48 48"><path d="M8 14l12-6 8 4M8 14v14l12 6M20 8v14M28 12v14l12 6V18zM20 22l8 4"/></svg>
+        <h3>Parkettázás</h3><p>Hagyományos és halszálkás parketta fektetése, ragasztása, lakkozásra előkészítve.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 48 48"><path d="M4 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4M4 40c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4M14 22V8a4 4 0 018 0M26 22V8a4 4 0 018 0M14 14h12"/></svg>
+        <h3>Medenceburkolás</h3><p>Medencék, wellness terek burkolása csúszásmentes, fagyálló anyagokkal.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 48 48"><path d="M24 5s-14 16-14 26a14 14 0 0028 0C38 21 24 5 24 5zM17 31a7 7 0 007 7"/></svg>
+        <h3>Vízszigetelés</h3><p>Fürdők, teraszok, zuhanyzók szakszerű szigetelése – a burkolat alatt is biztonság.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 48 48"><path d="M10 40V20L24 8l14 12v20zM19 40V28h10v12"/></svg>
+        <h3>Felújítás</h3><p>A kisebb javításoktól a teljes kivitelezésig – egy kézből, átlátható ütemezéssel.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="folyamat">
+  <div class="wrap">
+    <div class="eyebrow rv">Hogyan dolgozunk</div>
+    <h2 class="rv">Négy lépés a kész burkolatig</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Egyeztetés</h3><p>Üzenet vagy hívás, rövid leírás a munkáról.</p></div>
+      <div class="step rv"><h3>Felmérés &amp; ajánlat</h3><p>Helyszíni felmérés, részletes, érthető árajánlat.</p></div>
+      <div class="step rv"><h3>Kivitelezés</h3><p>Előkészítés, szigetelés, burkolás, fugázás.</p></div>
+      <div class="step rv"><h3>Átadás</h3><p>Takarítás, közös átnézés, kész eredmény.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="munkak">
+  <div class="wrap">
+    <div class="eyebrow rv">Munkák</div>
+    <h2 class="rv">Minták, felületek</h2>
+    <div class="showcase" id="gal">
+      <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1b1e22"/><g stroke="#0e0f11" stroke-width="1.2" fill="#2a2e34"><rect x="2" y="2" width="46" height="46"/><rect x="52" y="2" width="46" height="46"/><rect x="2" y="52" width="46" height="46"/><rect x="52" y="52" width="46" height="46"/></g></svg><span>Nagyformátum</span></div>
+      <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#8a6a4a"/><g stroke="#5d4630" stroke-width="1" fill="#a07c58"><path d="M0 20L20 0l15 15L15 35zM35 15L55 -5l15 15L50 30zM15 35L35 15l15 15L30 50zM30 50L50 30l15 15L45 65zM50 30L70 10l15 15L65 45zM45 65L65 45l15 15L60 80zM65 45L85 25l15 15L80 60zM60 80L80 60l15 15L75 95zM0 55L20 35l15 15L15 70zM15 70L35 50l15 15L30 85z"/></g></svg><span>Halszálka parketta</span></div>
+      <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d6fa5"/><g stroke="#7fc8ff" stroke-width=".6" fill="none" opacity=".7"><path d="M0 20h100M0 40h100M0 60h100M0 80h100M20 0v100M40 0v100M60 0v100M80 0v100"/></g><path d="M0 50c15-8 25 8 40 0s25-8 40 0 15 8 20 4v46H0z" fill="#2f95d6" opacity=".5"/></svg><span>Medence</span></div>
+      <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#d9d6cf"/><g stroke="#b9b5ac" stroke-width="1" fill="#e8e5de"><rect x="1" y="1" width="30" height="14"/><rect x="33" y="1" width="30" height="14"/><rect x="65" y="1" width="34" height="14"/><rect x="1" y="17" width="14" height="14"/><rect x="17" y="17" width="30" height="14"/><rect x="49" y="17" width="30" height="14"/><rect x="81" y="17" width="18" height="14"/><rect x="1" y="33" width="30" height="14"/><rect x="33" y="33" width="30" height="14"/><rect x="65" y="33" width="34" height="14"/><rect x="1" y="49" width="14" height="14"/><rect x="17" y="49" width="30" height="14"/><rect x="49" y="49" width="30" height="14"/><rect x="81" y="49" width="18" height="14"/></g></svg><span>Metró csempe</span></div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="alt" id="kapcsolat">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow rv">Kapcsolat</div>
+      <h2 class="rv">Kérjen ajánlatot</h2>
+      <ul class="info rv" style="margin-top:2rem">
+        <li><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><div><b>Telefon</b><a href="tel:+36300759972">(30) 075 9972</a></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Működési terület</b>Győr és környéke</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.7A8 8 0 1121 12z"/></svg><div><b>Facebook / Messenger</b><a href="https://www.facebook.com/profile.php?id=61597030170594" target="_blank" rel="noopener">KOCH Burkolás</a></div></li>
+      </ul>
+    </div>
+    <form id="qf" class="rv" novalidate>
+      <label for="n">Név</label><input id="n" name="n" autocomplete="name" required>
+      <label for="t">Telefonszám</label><input id="t" name="t" type="tel" autocomplete="tel" inputmode="tel" required>
+      <label for="s">Mire van szüksége?</label>
+      <select id="s"><option>Hidegburkolás</option><option>Gérvágás</option><option>Parkettázás</option><option>Medenceburkolás</option><option>Vízszigetelés</option><option>Egyéb / nem tudom</option></select>
+      <label for="m">Röviden a munkáról</label><textarea id="m" placeholder="Pl. fürdőszoba, 8 m², Győr"></textarea>
+      <label class="check"><input type="checkbox" id="ok" required><span>Hozzájárulok, hogy adataimmal ajánlatadás céljából felvegyék velem a kapcsolatot. <a href="#adatvedelem" data-open-privacy>Adatkezelés</a></span></label>
+      <button class="btn primary" type="submit" style="width:100%">Üzenet küldése SMS-ben</button>
+      <div class="formmsg" id="fm" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<div id="lb" aria-hidden="true"><img alt=""></div>
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> KOCH Burkolás · Győr és környéke</div>
+    <div><button id="ccopen" type="button">Süti beállítások</button></div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn primary" href="tel:+36300759972">📞 Hívás</a>
+  <a class="btn" href="#kapcsolat">Ajánlatkérés</a>
+</div>
+
+<!-- Süti sáv -->
+<div id="cc" role="dialog" aria-modal="false" aria-labelledby="cct" aria-describedby="ccd">
+  <h4 id="cct">🍪 Sütiket használunk</h4>
+  <p id="ccd">A weboldal működéséhez szükséges sütik mindig aktívak. Statisztikai sütiket csak az Ön hozzájárulásával használunk. Beállításait bármikor módosíthatja a lábléc „Süti beállítások” linkjén.</p>
+  <div id="ccset">
+    <label class="tg"><span>Szükséges<small>Az oldal működéséhez és a döntése megjegyzéséhez.</small></span><input type="checkbox" checked disabled></label>
+    <label class="tg"><span>Statisztika<small>Anonim látogatottsági adatok.</small></span><input type="checkbox" id="ccstat"></label>
+    <label class="tg"><span>Marketing<small>Hirdetési, közösségi média sütik.</small></span><input type="checkbox" id="ccmkt"></label>
+  </div>
+  <div class="ccrow">
+    <button class="btn primary" id="ccall" type="button">Mindet elfogadom</button>
+    <button class="btn" id="ccnec" type="button">Csak a szükségesek</button>
+    <button class="btn" id="ccmore" type="button" aria-expanded="false">Beállítások</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  $('#yr').textContent=new Date().getFullYear();
+
+  /* ---------- SÜTI (cookie + localStorage tartalék) ---------- */
+  var KEY='koch_consent', DAYS=180;
+  function getC(){
+    var m=document.cookie.match(new RegExp('(?:^|; )'+KEY+'=([^;]*)'));
+    if(m){try{return JSON.parse(decodeURIComponent(m[1]))}catch(e){}}
+    try{var v=localStorage.getItem(KEY);if(v)return JSON.parse(v)}catch(e){}
+    return null;
+  }
+  function setC(o){
+    var s=JSON.stringify(o);
+    try{document.cookie=KEY+'='+encodeURIComponent(s)+';max-age='+DAYS*86400+';path=/;SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}catch(e){}
+    try{localStorage.setItem(KEY,s)}catch(e){}
+  }
+  var cc=$('#cc'), stat=$('#ccstat'), mkt=$('#ccmkt');
+  function apply(c){
+    document.documentElement.dataset.consentStat=c.stat?'1':'0';
+    document.documentElement.dataset.consentMkt=c.mkt?'1':'0';
+    window.dispatchEvent(new CustomEvent('consent',{detail:c}));
+    // Ide kerülhet a statisztikai szkript betöltése: if(c.stat){ ... }
+  }
+  function save(c){c.t=Date.now();setC(c);apply(c);cc.classList.remove('show')}
+  var cur=getC();
+  if(cur){apply(cur);stat.checked=!!cur.stat;mkt.checked=!!cur.mkt}
+  else setTimeout(function(){cc.classList.add('show')},900);
+  $('#ccall').onclick=function(){save({nec:1,stat:1,mkt:1})};
+  $('#ccnec').onclick=function(){save({nec:1,stat:0,mkt:0})};
+  $('#ccmore').onclick=function(){
+    var set=$('#ccset'), open=set.classList.toggle('open');
+    this.setAttribute('aria-expanded',open);
+    this.textContent=open?'Mentés':'Beállítások';
+    if(!open) save({nec:1,stat:stat.checked,mkt:mkt.checked});
+  };
+  $('#ccopen').onclick=function(){
+    var c=getC()||{};stat.checked=!!c.stat;mkt.checked=!!c.mkt;
+    $('#ccset').classList.add('open');$('#ccmore').textContent='Mentés';$('#ccmore').setAttribute('aria-expanded','true');
+    cc.classList.add('show');
+  };
+
+  /* ---------- Fejléc, menü ---------- */
+  var hd=$('#top');
+  function sc(){hd.classList.toggle('scrolled',scrollY>30)}
+  addEventListener('scroll',sc,{passive:true});sc();
+  var bg=$('#burger'), mn=$('#menu');
+  bg.onclick=function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+  $$('#menu a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('open');bg.setAttribute('aria-expanded','false')})});
+
+  /* ---------- Scroll reveal ---------- */
+  var els=$$('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){
+      var d=(e.target.parentNode.children.length>1)?([].indexOf.call(e.target.parentNode.children,e.target)%6)*80:0;
+      e.target.style.transitionDelay=d+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  /* ---------- Kártya fény követés ---------- */
+  $$('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+  /* ---------- Parallax a csempemintán ---------- */
+  var tiles=$('#tiles'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    addEventListener('scroll',function(){if(scrollY<innerHeight*1.2)tiles.style.transform='translate3d(0,'+(scrollY*.18)+'px,0)'},{passive:true});
+  }
+
+  /* ---------- Vízcsepp animáció (canvas) ---------- */
+  var cv=$('#drops'), ctx=cv.getContext('2d'), W,H,DPR,drops=[],visible=true;
+  function size(){
+    DPR=Math.min(devicePixelRatio||1,2);
+    var r=cv.getBoundingClientRect();W=r.width;H=r.height;
+    cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  function mk(initial){
+    var big=Math.random()<.18;
+    return {x:Math.random()*W,y:initial?Math.random()*H:-20,r:big?4+Math.random()*4:1+Math.random()*2.6,
+      v:0,run:false,trail:[],life:0,max:big?1e9:1e9,born:initial?1:0,a:initial?1:0,
+      wait:Math.random()*(big?400:900)};
+  }
+  function init(){
+    size();drops=[];
+    var n=Math.round(Math.min(120,Math.max(35,W*H/9000)));
+    for(var i=0;i<n;i++){var d=mk(true);d.y=Math.random()*H;drops.push(d)}
+  }
+  function drawDrop(d){
+    ctx.save();
+    var g=ctx.createRadialGradient(d.x-d.r*.3,d.y-d.r*.35,d.r*.1,d.x,d.y,d.r);
+    g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.35,'rgba(150,200,235,.28)');g.addColorStop(1,'rgba(10,14,18,.55)');
+    ctx.globalAlpha=Math.min(1,d.a);
+    ctx.beginPath();ctx.ellipse(d.x,d.y,d.r*(d.run?.85:1),d.r*(d.run?1.15:1),0,0,7);ctx.fillStyle=g;ctx.fill();
+    ctx.lineWidth=.6;ctx.strokeStyle='rgba(200,230,255,.35)';ctx.stroke();
+    ctx.restore();
+  }
+  function tick(){
+    if(!visible){requestAnimationFrame(tick);return}
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<drops.length;i++){
+      var d=drops[i];
+      if(d.a<1)d.a+=.02;
+      if(!d.run){
+        d.wait--;
+        if(d.wait<0&&d.r>2.3&&Math.random()<.02){d.run=true;d.v=.3}
+      } else {
+        d.v=Math.min(d.v+.02*d.r*.35,3.2+d.r*.3);
+        d.y+=d.v;
+        d.trail.push({x:d.x+(Math.random()-.5)*.3,y:d.y});
+        if(d.trail.length>40)d.trail.shift();
+        if(Math.random()<.015){d.v*=.2}
+        if(d.r>2.3&&Math.random()<.004){d.r*=.995}
+        if(d.y>H+20){drops[i]=mk(false);drops[i].wait=Math.random()*200;continue}
+      }
+      if(d.trail.length>1){
+        ctx.beginPath();ctx.moveTo(d.trail[0].x,d.trail[0].y);
+        for(var j=1;j<d.trail.length;j++)ctx.lineTo(d.trail[j].x,d.trail[j].y);
+        ctx.strokeStyle='rgba(160,210,245,.10)';ctx.lineWidth=d.r*.8;ctx.lineCap='round';ctx.stroke();
+        if(!d.run)d.trail.shift();
+      }
+      drawDrop(d);
+    }
+    requestAnimationFrame(tick);
+  }
+  init();
+  if(reduce){ctx.clearRect(0,0,W,H);drops.forEach(drawDrop)}else requestAnimationFrame(tick);
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){init();if(reduce){drops.forEach(drawDrop)}},200)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe($('#home'));
+  /* egérrel/érintéssel új csepp */
+  $('#home').addEventListener('pointerdown',function(e){
+    if(e.target.closest('a,button'))return;
+    var r=cv.getBoundingClientRect(),d=mk(false);d.x=e.clientX-r.left;d.y=e.clientY-r.top;d.r=3+Math.random()*3;d.a=1;d.wait=0;drops.push(d);if(drops.length>170)drops.shift();
+  });
+
+  /* ---------- Űrlap -> SMS ---------- */
+  var f=$('#qf'),fm=$('#fm');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!$('#n').value.trim()||!$('#t').value.trim()||!$('#ok').checked){fm.textContent='Kérjük, töltse ki a nevet, telefonszámot, és fogadja el az adatkezelést.';return}
+    var body='Ajánlatkérés – '+$('#s').value+'\nNév: '+$('#n').value.trim()+'\nTel: '+$('#t').value.trim()+($('#m').value.trim()?'\n'+$('#m').value.trim():'');
+    fm.textContent='SMS-alkalmazás megnyitása… Ha nem nyílik meg, hívjon: (30) 075 9972.';
+    location.href='sms:+36300759972?&body='+encodeURIComponent(body);
+  });
+  $('[data-open-privacy]').addEventListener('click',function(e){e.preventDefault();fm.textContent='Az adatokat kizárólag ajánlatadás céljából kezeljük, harmadik félnek nem adjuk át.'});
+  /* ---------- Galéria ----------
+     A képeket az images/ mappába kell tenni, a fájlneveket ide felsorolni, pl.:
+     var PHOTOS=['images/furdo-1.jpg','images/parketta-1.jpg'];  (üres lista = minta kártyák) */
+  (function(){
+    var PHOTOS=[];
+    var gal=$('#gal'),found=PHOTOS,pending=1;
+    function done(){if(--pending)return;
+      var list=found;if(!list.length)return;
+      gal.innerHTML='';
+      list.forEach(function(src){
+        var d=document.createElement('div');d.className='sw rv in';
+        var im=document.createElement('img');im.src=src;im.loading='lazy';im.alt='KOCH Burkolás munka';d.appendChild(im);
+        d.addEventListener('click',function(){var l=$('#lb');$('img',l).src=src;l.classList.add('open')});
+        gal.appendChild(d);
+      });
+      gal.style.gridTemplateColumns='';
+    }
+    done();
+    $('#lb').addEventListener('click',function(){this.classList.remove('open')});
+  })();
+})();
+</script>
+</body>
+</html>
