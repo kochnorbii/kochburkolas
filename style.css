@@ -229,3 +229,5 @@ footer a{text-decoration:underline;text-decoration-color:#3a3f46;text-underline-
 @media(min-width:1000px){.showcase .sw{flex-basis:calc((100% - 3*14px)/4)}}
 @media(min-width:1000px){.wrap.prose>*{max-width:900px}.faq{max-width:900px}.seo-text{max-width:900px}}
 .cbtn.prev{left:-20px}.cbtn.next{right:-20px}
+
+.mail{margin-top:1.4rem;color:var(--mut)}.mail a{color:var(--txt);text-decoration:underline;text-underline-offset:3px}.mail a:hover{color:var(--water)}
