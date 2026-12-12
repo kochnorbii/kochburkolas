@@ -233,6 +233,7 @@ footer a{text-decoration:underline;text-decoration-color:#3a3f46;text-underline-
 .mail{margin-top:1.4rem;color:var(--mut)}.mail a{color:var(--txt);text-decoration:underline;text-underline-offset:3px}.mail a:hover{color:var(--water)}
 
 /* háttérportré (elmosva) */
-.portrait{position:absolute;top:0;right:0;bottom:0;width:min(58vw,900px);pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent 100%);mask-image:linear-gradient(to left,#000 35%,transparent 100%)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:blur(9px) grayscale(.4) brightness(.75) contrast(1.05);opacity:.5;transform:scale(1.08)}
-@media(max-width:860px){.portrait{width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 85%);mask-image:linear-gradient(to bottom,#000 20%,transparent 85%)}.portrait img{opacity:.3;object-position:50% 15%}}
+.portrait{position:absolute;top:0;right:0;bottom:0;width:min(58vw,900px);pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 45%,transparent 100%);mask-image:linear-gradient(to left,#000 45%,transparent 100%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:blur(5px) grayscale(.2) brightness(.9) contrast(1.05);opacity:.75;transform:scale(1.08)}
+@media(max-width:860px){.portrait{width:100%;-webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 85%);mask-image:linear-gradient(to bottom,#000 20%,transparent 85%)}.portrait img{opacity:.5;object-position:50% 15%}}
+header.top:not(.scrolled){background:linear-gradient(rgba(14,15,17,.75),rgba(14,15,17,0))}
