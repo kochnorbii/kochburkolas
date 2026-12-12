@@ -96,14 +96,23 @@ header.top.scrolled{background:rgba(14,15,17,.82);backdrop-filter:blur(14px);-we
 .step p{color:var(--mut);font-size:.95rem}
 
 /* showcase */
-.showcase{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-top:3rem}
-@media(max-width:1000px){.showcase{grid-template-columns:repeat(3,1fr)}}
+.car{position:relative;margin-top:3rem}
+.showcase{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+.showcase::-webkit-scrollbar{display:none}
+.showcase .sw{flex:0 0 clamp(240px,72vw,320px);min-width:0;scroll-snap-align:start}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid #3a3f46;background:rgba(14,15,17,.85);backdrop-filter:blur(8px);color:#fff;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .25s,background .25s}
+.cbtn:hover{background:#fff;color:#0e0f11}
+.cbtn.prev{left:-14px}.cbtn.next{right:-14px}
+.cbtn[disabled]{opacity:0;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#3a3f46;transition:.3s;cursor:pointer}
+.dots i.on{background:#fff;width:22px;border-radius:99px}
+@media(max-width:700px){.cbtn{display:none}.showcase{gap:10px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}}
 .sw{aspect-ratio:3/4;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;position:relative;transition:transform .4s}
 .sw:hover{transform:scale(1.03)}
 .sw:has(img)::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
 .sw span{z-index:1;position:absolute;left:14px;right:14px;bottom:12px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
 .sw svg{width:100%;height:100%}
-@media(max-width:700px){.showcase{grid-template-columns:repeat(2,1fr);gap:10px}}
 .sw img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .sw:hover img{transform:scale(1.07)}
 .sw.ph{cursor:default}
@@ -272,13 +281,14 @@ footer button{background:none;border:0;color:inherit;font:inherit;text-decoratio
   <div class="wrap">
     <div class="eyebrow rv">Munkák</div>
     <h2 class="rv">Elkészült munkák</h2>
-    <div class="showcase" id="gal">
+    <div class="car"><button class="cbtn prev" id="gp" aria-label="Előző kép" disabled>‹</button><button class="cbtn next" id="gn" aria-label="Következő kép">›</button>
+    <div class="showcase" id="gal" tabindex="0" aria-label="Munkaképek, csúsztatható galéria">
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1b1e22"/><g stroke="#0e0f11" stroke-width="1.2" fill="#2a2e34"><rect x="2" y="2" width="46" height="46"/><rect x="52" y="2" width="46" height="46"/><rect x="2" y="52" width="46" height="46"/><rect x="52" y="52" width="46" height="46"/></g></svg><span>Nagyformátum</span></div>
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#8a6a4a"/><g stroke="#5d4630" stroke-width="1" fill="#a07c58"><path d="M0 20L20 0l15 15L15 35zM35 15L55 -5l15 15L50 30zM15 35L35 15l15 15L30 50zM30 50L50 30l15 15L45 65zM50 30L70 10l15 15L65 45zM45 65L65 45l15 15L60 80zM65 45L85 25l15 15L80 60zM60 80L80 60l15 15L75 95zM0 55L20 35l15 15L15 70zM15 70L35 50l15 15L30 85z"/></g></svg><span>Halszálka parketta</span></div>
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d6fa5"/><g stroke="#7fc8ff" stroke-width=".6" fill="none" opacity=".7"><path d="M0 20h100M0 40h100M0 60h100M0 80h100M20 0v100M40 0v100M60 0v100M80 0v100"/></g><path d="M0 50c15-8 25 8 40 0s25-8 40 0 15 8 20 4v46H0z" fill="#2f95d6" opacity=".5"/></svg><span>Medence</span></div>
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#d9d6cf"/><g stroke="#b9b5ac" stroke-width="1" fill="#e8e5de"><rect x="1" y="1" width="30" height="14"/><rect x="33" y="1" width="30" height="14"/><rect x="65" y="1" width="34" height="14"/><rect x="1" y="17" width="14" height="14"/><rect x="17" y="17" width="30" height="14"/><rect x="49" y="17" width="30" height="14"/><rect x="81" y="17" width="18" height="14"/><rect x="1" y="33" width="30" height="14"/><rect x="33" y="33" width="30" height="14"/><rect x="65" y="33" width="34" height="14"/><rect x="1" y="49" width="14" height="14"/><rect x="17" y="49" width="30" height="14"/><rect x="49" y="49" width="30" height="14"/><rect x="81" y="49" width="18" height="14"/></g></svg><span>Metró csempe</span></div>
     </div>
-    
+    <div class="dots" id="dots" aria-hidden="true"></div></div>
   </div>
 </section>
 
@@ -482,6 +492,28 @@ footer button{background:none;border:0;color:inherit;font:inherit;text-decoratio
       gal.style.gridTemplateColumns='';
     }
     done();
+    var gp=$('#gp'),gn=$('#gn'),dots=$('#dots');
+    function items(){return $$('.sw',gal)}
+    function step(d){var it=items()[0];if(!it)return;gal.scrollBy({left:d*(it.offsetWidth+14),behavior:'smooth'})}
+    function upd(){
+      var max=gal.scrollWidth-gal.clientWidth;
+      gp.disabled=gal.scrollLeft<4;gn.disabled=gal.scrollLeft>max-4;
+      var its=items(),cur=0,best=1e9;
+      its.forEach(function(e,i){var d=Math.abs(e.offsetLeft-gal.offsetLeft-gal.scrollLeft);if(d<best){best=d;cur=i}});
+      if(gal.scrollLeft>max-4)cur=its.length-1;
+      [].forEach.call(dots.children,function(d,i){d.className=i===cur?'on':''});
+    }
+    items().forEach(function(e){var d=document.createElement('i');d.onclick=function(){e.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};dots.appendChild(d)});
+    gp.onclick=function(){step(-1)};gn.onclick=function(){step(1)};
+    gal.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+    gal.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+    addEventListener('resize',upd);upd();
+    /* egérrel húzás asztali gépen */
+    var dn=false,sx=0,sl=0,moved=false;
+    gal.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dn=true;moved=false;sx=e.clientX;sl=gal.scrollLeft});
+    addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;gal.style.scrollSnapType='none';gal.scrollLeft=sl-dx}});
+    addEventListener('pointerup',function(){if(!dn)return;dn=false;gal.style.scrollSnapType=''});
+    gal.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
     $('#lb').addEventListener('click',function(){this.classList.remove('open')});
   })();
 })();
