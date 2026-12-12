@@ -6,10 +6,15 @@
 <title>KOCH Burkolás – Hidegburkolás, gérvágás, parkettázás Győr és környékén</title>
 <meta name="claude:search" content="Egyoldalas weboldal egy győri burkolóvállalkozásnak: hidegburkolás, gérvágás, parkettázás, medenceburkolás és vízszigetelés. Sötét, csempeminta- és vízcseppanimációs megjelenés, telefonos kapcsolatfelvétel és sütibeállító sáv. Burkoló landing page, tiling contractor one-pager.">
 <meta name="description" content="KOCH Burkolás – kül- és beltéri burkolási munkák Győr és környékén: hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés. Kérjen ajánlatot!">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta name="theme-color" content="#0e0f11">
 <meta property="og:title" content="KOCH Burkolás – Győr és környéke">
 <meta property="og:description" content="Hidegburkolás, gérvágás, parkettázás, medenceburkolás, vízszigetelés – a kisebb felújításoktól a teljes kivitelezésig.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="images/og-image.jpg">
 <style>
 :root{
   --bg:#0e0f11; --bg2:#15171a; --card:#1a1d21; --line:#2a2e34;
@@ -36,10 +41,10 @@ section{padding-block:clamp(64px,10vw,120px);position:relative}
 /* header */
 header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
 header.top.scrolled{background:rgba(14,15,17,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
 .logo{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.22em;font-size:1.05rem}
 .logo small{display:block;font-size:.55rem;letter-spacing:.38em;color:var(--mut);font-weight:600;margin-top:2px}
-.logo svg{width:34px;height:34px}
+.logo img{height:66px;width:auto}
 .menu{display:flex;gap:1.8rem;align-items:center;font-size:.92rem;color:var(--mut)}
 .menu a:hover{color:var(--txt)}
 .menu .btn{padding:.6em 1.2em;min-height:42px;color:#0e0f11}
@@ -50,7 +55,7 @@ header.top.scrolled{background:rgba(14,15,17,.82);backdrop-filter:blur(14px);-we
 .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 @media(max-width:860px){
   .burger{display:block}
-  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:rgba(14,15,17,.97);backdrop-filter:blur(14px);padding:12px var(--pad) 28px;transform:translateY(-120%);transition:transform .35s;border-bottom:1px solid var(--line);align-items:stretch;margin-top:env(safe-area-inset-top)}
+  .menu{position:fixed;inset:84px 0 auto 0;flex-direction:column;gap:0;background:rgba(14,15,17,.97);backdrop-filter:blur(14px);padding:12px var(--pad) 28px;transform:translateY(-120%);transition:transform .35s;border-bottom:1px solid var(--line);align-items:stretch;margin-top:env(safe-area-inset-top)}
   .menu.open{transform:none}
   .menu a{padding:16px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
   .menu .btn{margin-top:16px;border:0;text-align:center}
@@ -186,10 +191,7 @@ footer button{background:none;border:0;color:inherit;font:inherit;text-decoratio
 
 <header class="top" id="top">
   <div class="wrap nav">
-    <a href="#" class="logo" aria-label="KOCH Burkolás – főoldal">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2f3f4"/><path d="M11 9h6v22h-6zM19 21l10-12h7L25 22l11 9h-8L19 24z" fill="#0e0f11"/></svg>
-      <span>KOCH<small>BURKOLÁS</small></span>
-    </a>
+    <a href="#" class="logo" aria-label="KOCH Burkolás – főoldal"><img src="images/logo-feher.png" alt="KOCH Burkolás" width="64" height="58"></a>
     <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu">
       <a href="#szolgaltatasok">Szolgáltatások</a>
