@@ -97,11 +97,13 @@ header.top.scrolled{background:rgba(14,15,17,.82);backdrop-filter:blur(14px);-we
 
 /* showcase */
 .showcase{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-top:3rem}
-.sw{aspect-ratio:1;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;position:relative;transition:transform .4s}
+@media(max-width:1000px){.showcase{grid-template-columns:repeat(3,1fr)}}
+.sw{aspect-ratio:3/4;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;position:relative;transition:transform .4s}
 .sw:hover{transform:scale(1.03)}
-.sw span{position:absolute;left:14px;bottom:12px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
+.sw:has(img)::after{content:'';position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.sw span{z-index:1;position:absolute;left:14px;right:14px;bottom:12px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
 .sw svg{width:100%;height:100%}
-@media(max-width:760px){.showcase{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.showcase{grid-template-columns:repeat(2,1fr);gap:10px}}
 .sw img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .sw:hover img{transform:scale(1.07)}
 .sw.ph{cursor:default}
@@ -269,7 +271,7 @@ footer button{background:none;border:0;color:inherit;font:inherit;text-decoratio
 <section id="munkak">
   <div class="wrap">
     <div class="eyebrow rv">Munkák</div>
-    <h2 class="rv">Minták, felületek</h2>
+    <h2 class="rv">Elkészült munkák</h2>
     <div class="showcase" id="gal">
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1b1e22"/><g stroke="#0e0f11" stroke-width="1.2" fill="#2a2e34"><rect x="2" y="2" width="46" height="46"/><rect x="52" y="2" width="46" height="46"/><rect x="2" y="52" width="46" height="46"/><rect x="52" y="52" width="46" height="46"/></g></svg><span>Nagyformátum</span></div>
       <div class="sw rv"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#8a6a4a"/><g stroke="#5d4630" stroke-width="1" fill="#a07c58"><path d="M0 20L20 0l15 15L15 35zM35 15L55 -5l15 15L50 30zM15 35L35 15l15 15L30 50zM30 50L50 30l15 15L45 65zM50 30L70 10l15 15L65 45zM45 65L65 45l15 15L60 80zM65 45L85 25l15 15L80 60zM60 80L80 60l15 15L75 95zM0 55L20 35l15 15L15 70zM15 70L35 50l15 15L30 85z"/></g></svg><span>Halszálka parketta</span></div>
@@ -456,14 +458,24 @@ footer button{background:none;border:0;color:inherit;font:inherit;text-decoratio
      A képeket az images/ mappába kell tenni, a fájlneveket ide felsorolni, pl.:
      var PHOTOS=['images/furdo-1.jpg','images/parketta-1.jpg'];  (üres lista = minta kártyák) */
   (function(){
-    var PHOTOS=[];
+    var PHOTOS=[
+      ['images/zuhanyzo.jpg','Zuhanyzó, nagyformátumú lapok'],
+      ['images/wc-nagyformatum.jpg','WC, nagyformátumú falburkolat'],
+      ['images/zuhanytalca.jpg','Zuhanytálca környezete'],
+      ['images/konyha-hatfal.jpg','Konyha, mintás hátfal'],
+      ['images/mosokonyha.jpg','Helyiség fal- és padlóburkolattal'],
+      ['images/nappali-padlo.jpg','Nappali padlóburkolat'],
+      ['images/folyoso-padlo.jpg','Folyosó, padló és szegélyléc'],
+      ['images/halo-padlo.jpg','Szoba padlóburkolat']
+    ];
     var gal=$('#gal'),found=PHOTOS,pending=1;
     function done(){if(--pending)return;
       var list=found;if(!list.length)return;
       gal.innerHTML='';
-      list.forEach(function(src){
-        var d=document.createElement('div');d.className='sw rv in';
-        var im=document.createElement('img');im.src=src;im.loading='lazy';im.alt='KOCH Burkolás munka';d.appendChild(im);
+      list.forEach(function(p){
+        var src=p[0],d=document.createElement('div');d.className='sw rv in';
+        var im=document.createElement('img');im.src=src;im.loading='lazy';im.alt=p[1];d.appendChild(im);
+        var sp=document.createElement('span');sp.textContent=p[1];d.appendChild(sp);
         d.addEventListener('click',function(){var l=$('#lb');$('img',l).src=src;l.classList.add('open')});
         gal.appendChild(d);
       });
