@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://kochburkolas.vercel.app/</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://kochburkolas.vercel.app/images/og-image.jpg</image:loc><image:title>KOCH Burkolás – Győr</image:title></image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kochburkolas.vercel.app/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/hidegburkolas-gyor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/gervagas-gyor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/parkettazas-gyor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/medenceburkolas-gyor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/vizszigeteles-gyor</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/burkolas-gyirmot</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/burkolas-abda</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/burkolas-nagyszentjanos</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://kochburkolas.vercel.app/burkolas-borcs</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
